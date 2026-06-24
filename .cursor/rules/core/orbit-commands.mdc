@@ -1,0 +1,51 @@
+---
+description: Orbit terminal commands — the Shell tool description field MUST explain every command (shown in Allow UI)
+alwaysApply: true
+---
+
+# Orbit Terminal Command Approval
+
+Cursor's **Allow / Skip** prompt displays the Shell tool **`description` parameter** — not your chat text. You MUST put the full explanation there.
+
+## Mandatory Shell tool usage
+
+When calling the Shell tool (or any terminal execution), set **`description`** to a complete sentence block:
+
+```
+Purpose: [what it does and why now]
+Scope: [what it touches — read-only, which repo, which files]
+Risk: [Low | Medium | High]
+Command: [exact command]
+```
+
+**Bad** (do not use — user sees no useful info):
+- `"Run tests"`
+- `"Check lint"`
+- `"CsmCognitoAuthController"`
+- `"Execute command"`
+
+**Good** (user can decide safely):
+- `"Purpose: Run ESLint on the vite frontend after editing MyOnboardingPage. Scope: Read-only lint of /home/vivekviswanath/vite; no writes. Risk: Low. Command: npm run lint"`
+
+Also write the same block in chat before the tool call so the user sees it in both places.
+
+## Every command approval must include
+
+1. **Purpose** — why this command is needed for the current task
+2. **Scope** — repo path, read vs write, network yes/no
+3. **Risk** — Low / Medium / High
+4. **Command** — exact string being run
+
+## When this applies
+
+- All Shell tool calls during implementation, validation, init, git read, install, migrate, test, build
+- `/orbit-implement`, `/orbit-finish`, ambient validation
+- **File edits are not exempt** — if a tool asks approval, describe the action the same way
+
+## Do not
+
+- Use a filename, class name, or 3-word label as the Shell `description`
+- Request Allow with only the raw command visible
+- Batch commands without a description per command
+
+`developer_control.require_command_description: true` in `orbit.yaml` makes this non-optional.

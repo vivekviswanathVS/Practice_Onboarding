@@ -1,0 +1,23 @@
+---
+description: Database pack — migrations, models, repositories, schema truth
+globs: "**/*.{php,py,sql,rb,go,rs}"
+alwaysApply: false
+---
+
+# Database Pack
+
+Apply when changing migrations, models, repositories, or queries.
+
+## Inspect
+
+- Read schema truth from migrations, models, or DBML before altering structure.
+- Foreign keys, indexes, and data integrity constraints.
+- Tenancy or scope columns (e.g. practice_id, user_id).
+- Rollback and migration order.
+
+## Validate
+
+- Run relevant feature or integration tests after schema changes.
+- Never run destructive migrations without explicit approval.
+
+Repo-specific schema rules belong in `rules/overrides/`, not here.

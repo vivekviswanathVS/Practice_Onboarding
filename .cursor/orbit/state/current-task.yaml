@@ -1,0 +1,12 @@
+task_id: practice-admin-invite-otp-auth
+title: Invite link → practice-admin Cognito login (not super-admin)
+phase: invite_practice_admin_redirect
+status: implemented_pending_e2e
+repos:
+  - frontend: .
+  - backend: ../vk/CSIQ-CSM
+artifacts:
+  discovery: .cursor/orbit/reports/practice-admin-invite-otp-auth/discovery.md
+  plan: .cursor/orbit/reports/practice-admin-invite-otp-auth/plan-invite-practice-admin-login.md
+  plan_index: .cursor/orbit/reports/practice-admin-invite-otp-auth/plan.md
+  prior_plan: .cursor/orbit/reports/practice-admin-invite-otp-auth/plan-new-onboarding-button.md

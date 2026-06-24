@@ -1,1 +1,1 @@
-/** Atomic components — smallest UI primitives */
+export { Button } from '@voicestack/component-library'

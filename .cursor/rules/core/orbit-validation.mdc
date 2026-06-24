@@ -1,0 +1,16 @@
+---
+description: Orbit validation — run configured checks after substantive edits
+alwaysApply: true
+---
+
+# Orbit Validation
+
+After substantive edits:
+
+1. Read validation commands from `.cursor/orbit/orbit.yaml`.
+2. For multi-repo profiles, run frontend and backend checks when both are touched.
+3. Respect `developer_control.auto_run_tests`: ask before running unless set to always/targeted.
+4. Report what ran, pass/fail, and remaining gaps.
+5. For small tasks, targeted validation is sufficient; for medium/large, run the full relevant suite.
+
+If no test command exists, document manual verification steps instead of inventing a framework.

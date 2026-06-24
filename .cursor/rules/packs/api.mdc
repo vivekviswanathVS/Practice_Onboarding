@@ -1,0 +1,24 @@
+---
+description: API pack — routes, handlers, request/response contracts
+globs: "**/*.{ts,tsx,js,jsx,py,go,rs,php,rb}"
+alwaysApply: false
+---
+
+# API Pack
+
+Apply when changing routes, controllers, handlers, clients, or API types.
+
+## Inspect
+
+- Request and response shapes; versioning and backwards compatibility.
+- Error handling and status codes.
+- Auth middleware and authorization boundaries.
+- Consumer impact in frontend or other services.
+
+## Validate
+
+- Contract matches documented or existing envelope patterns.
+- No breaking changes to public endpoints without explicit approval.
+- Integration tests or feature tests where they exist.
+
+Repo-specific API conventions belong in `rules/overrides/`, not here.

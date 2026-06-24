@@ -1,0 +1,23 @@
+---
+description: Frontend pack — components, state, routing, accessibility
+globs: "**/*.{tsx,jsx,vue,svelte,css}"
+alwaysApply: false
+---
+
+# Frontend Pack
+
+Apply when changing UI components, pages, hooks, contexts, or client-side routing.
+
+## Inspect
+
+- Component layer placement (atoms → pages); avoid business logic in page components.
+- State ownership: hooks and contexts vs inline state.
+- Loading, error, and empty states.
+- Accessibility basics for interactive elements.
+
+## Validate
+
+- Lint and build commands from the profile.
+- Visual/regression risk for shared components.
+
+Repo-specific UI conventions belong in `rules/overrides/`, not here.

@@ -1,0 +1,22 @@
+---
+description: Security pack — auth, cookies, secrets, authorization
+alwaysApply: false
+---
+
+# Security Pack
+
+Apply when changes touch authentication, sessions, cookies, permissions, or secrets.
+
+## Inspect
+
+- Auth middleware and token/cookie handling.
+- Authorization checks before data access.
+- No secrets in source, logs, or commits.
+- CORS and credential policies for cross-origin requests.
+
+## Validate
+
+- Auth failure paths (401/403) behave correctly.
+- Session scope matches the user's role and tenant.
+
+Repo-specific security policies belong in `rules/overrides/`, not here.

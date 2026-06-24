@@ -1,0 +1,12 @@
+---
+description: Orbit safety — no guessing on contracts, credentials, or destructive ops
+alwaysApply: true
+---
+
+# Orbit Safety
+
+- Do not guess API shapes, database schemas, auth flows, or external contracts — read spec files or code.
+- Do not hard-code credentials, tokens, or secrets.
+- Ask before destructive operations: mass delete, force push, migration rollback, data wipe.
+- When optional integrations (issue tracker, DB MCP) are missing, continue with a documented risk note unless marked required in the profile.
+- Escalate to formal Orbit when changes touch auth, permissions, migrations, or public API contracts.

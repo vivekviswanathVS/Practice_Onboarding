@@ -1,0 +1,12 @@
+---
+description: Orbit scope control — smallest correct diff
+alwaysApply: true
+---
+
+# Orbit Scope
+
+- Make the smallest change that fully solves the requested task.
+- Do not modify files outside the discovered impact surface unless required.
+- Do not delete or rebuild large areas without explicit user approval.
+- Match the style and abstraction level of surrounding code.
+- When unsure about scope, ask before expanding.

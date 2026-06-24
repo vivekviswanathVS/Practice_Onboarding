@@ -1,0 +1,59 @@
+# Orbit Schema (MVP)
+
+Documents supported keys in `.cursor/orbit/orbit.yaml`.
+
+## orbit
+
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| version | integer | 1 | Schema version |
+| mode | string | ambient_plus_formal | ambient_only \| formal_only \| ambient_plus_formal |
+| strictness | string | balanced | off \| advisory \| balanced \| strict |
+| initialized | boolean | false | Set true after /orbit-init |
+
+## repo
+
+| Key | Type | Description |
+|-----|------|-------------|
+| name | string | Project name |
+| type | string | single_repo \| multi_repo |
+
+## repos (multi_repo extension)
+
+| Key | Type | Description |
+|-----|------|-------------|
+| frontend.path | string | Absolute or relative path to frontend repo |
+| frontend.primary_language | string | e.g. typescript |
+| frontend.source_roots | array | e.g. [src] |
+| frontend.test_roots | array | Test directories |
+| backend.path | string | Path to backend repo |
+| backend.primary_language | string | e.g. php |
+| backend.source_roots | array | e.g. [app, routes] |
+| backend.test_roots | array | e.g. [tests] |
+
+## commands
+
+Per-repo command map. Values are shell strings or `auto` for detection.
+
+## packs
+
+| Value | Meaning |
+|-------|---------|
+| enabled | Always apply |
+| disabled | Never apply |
+| auto | Apply when detected |
+
+Supported packs: api, database, frontend, security, messaging, compliance.
+
+## developer_control
+
+| Key | Values |
+|-----|--------|
+| require_approval_before_edits | never \| formal_only \| medium_and_large \| always |
+| ambient_discovery | enabled \| disabled |
+| auto_run_tests | ask \| targeted \| always \| skip |
+| auto_write_reports | off \| large_only \| medium_and_large \| all_non_trivial |
+
+## risk_thresholds
+
+Per size: `formal_required` as boolean or `recommend`.

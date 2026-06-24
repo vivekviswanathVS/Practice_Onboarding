@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+@import '@voicestack/theme/css/theme.css';
+@import '@voicestack/theme/css/typography.css';
+
+@plugin '@tailwindcss/typography';
+@plugin 'tailwindcss-react-aria-components';
+@plugin 'tailwindcss-animate';
+
+@source '../../node_modules/@voicestack/component-library';
+
+@custom-variant dark (&:where(.dark-mode, .dark-mode *));
+@custom-variant label (& [data-label]);
+@custom-variant focus-input-within (&:has(input:focus));
+
+#root {
+  min-height: 100vh;
+}

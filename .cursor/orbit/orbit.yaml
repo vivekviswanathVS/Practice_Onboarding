@@ -1,0 +1,106 @@
+orbit:
+  version: 1
+  mode: ambient_plus_formal
+  strictness: balanced
+  initialized: true
+
+repo:
+  name: Practice Onboarding Portal
+  type: multi_repo
+
+repos:
+  frontend:
+    path: .
+    primary_language: typescript
+    source_roots:
+      - src
+    test_roots: []
+  backend:
+    path: ../vk/CSIQ-CSM
+    primary_language: php
+    source_roots:
+      - app
+      - routes
+      - database
+    test_roots:
+      - tests
+
+artifacts:
+  root: .cursor/orbit/reports
+  task_path: "{task_id}"
+  ambient_write_reports: medium_and_large
+  formal_write_reports: true
+
+task_sources:
+  plain_text:
+    enabled: true
+  branch:
+    enabled: true
+  github:
+    enabled: true
+    required: false
+
+integrations:
+  github:
+    enabled: true
+    required: false
+    remote: git@github.com:vivekviswanathVS/Practice_Onboarding.git
+  databases:
+    enabled: true
+    required: false
+
+commands:
+  frontend:
+    install: npm install
+    lint: npm run lint
+    test: npm run build
+    build: npm run build
+    dev: npm run dev
+  backend:
+    install: composer install
+    lint: ./vendor/bin/pint --test
+    test: php artisan test
+    migrate: php artisan migrate
+    seed_demo: php artisan db:seed --class=PracticeAdminOnboardingSeeder
+    serve: php artisan serve
+
+packs:
+  api: enabled
+  database: enabled
+  frontend: enabled
+  security: enabled
+  messaging: disabled
+  compliance: disabled
+
+developer_control:
+  require_approval_before_edits: formal_only
+  require_command_description: true
+  ambient_discovery: enabled
+  ambient_review: enabled
+  auto_run_tests: ask
+  auto_write_reports: medium_and_large
+  allow_rule_updates: ask
+
+risk_thresholds:
+  trivial:
+    formal_required: false
+  small:
+    formal_required: false
+  medium:
+    formal_required: recommend
+  large:
+    formal_required: true
+
+reference_docs:
+  - PROJECT_CONTEXT.md
+  - /home/vivekviswanath/VK/docs/ONBOARDING_PORTAL_API_SPEC.md
+  - /home/vivekviswanath/Downloads/design.dbml
+
+current_focus:
+  phase: practice_admin_v1
+  priority:
+    - cognito_hosted_ui_auth_all_personas
+    - db_role_routes_rfa_vs_email_otp
+    - invite_link_practice_summary_then_cognito_login
+    - staff_create_practice_db_cognito_invite
+    - refactor_remove_custom_spa_otp_login

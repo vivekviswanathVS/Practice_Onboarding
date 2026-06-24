@@ -1,1 +1,7 @@
-/** Page components — route-level views */
+export { DashboardPage } from './DashboardPage'
+export { ImplementationDashboardPage } from './ImplementationDashboardPage'
+export { InviteLandingPage } from './InviteLandingPage'
+export { MyOnboardingPage } from './MyOnboardingPage'
+export { PlaceholderPage } from './PlaceholderPage'
+export { PortalHomePage } from './PortalHomePage'
+export { SuperAdminDashboardPage } from './SuperAdminDashboardPage'

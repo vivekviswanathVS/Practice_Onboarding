@@ -1,0 +1,14 @@
+---
+description: Orbit core engineering behavior — universal, repo-agnostic
+alwaysApply: true
+---
+
+# Orbit Core
+
+- Preserve unrelated user changes; never revert work you did not make.
+- Read relevant files before editing; do not guess structure or contracts.
+- Follow existing patterns, naming, and abstractions in the touched area.
+- Prefer repo-local helpers over new parallel implementations.
+- Keep changes scoped to the task; avoid drive-by refactors.
+- Add tests proportional to risk when the repo has a test framework.
+- Read `.cursor/orbit/orbit.yaml` when present before substantive work.
